@@ -20,9 +20,12 @@ const absolute = (l: Lang) => new URL(`/${l}${path}`, Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={absolute(lang)} />
+    <meta property="og:image" content={new URL(`/og-${lang}.png`, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {Astro.site && <link rel="canonical" href={absolute(lang)} />}
-    {Astro.site && langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
+    <link rel="canonical" href={absolute(lang)} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
     <Font cssVariable="--font-mono" preload />
     <Font cssVariable="--font-sans" preload />
     <script is:inline>

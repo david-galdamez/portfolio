@@ -6,3 +6,4 @@ dist/
 *:Zone.Identifier
 # Original photo; the site uses the crop in src/assets
 /foto.jpeg
+.cloudflare/

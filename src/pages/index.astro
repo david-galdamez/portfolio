@@ -1,12 +1,22 @@
 ---
 // The root only chooses a language: the saved one, then the browser's, then English.
+import { ui } from "../lib/i18n";
+const t = ui.en;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>David Galdamez</title>
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site?.href} />
+    <meta property="og:image" content={new URL("/og-en.png", Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       let lang = null;
       try { lang = localStorage.getItem("lang"); } catch {}
