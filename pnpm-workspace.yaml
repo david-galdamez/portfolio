@@ -1,0 +1,2 @@
+allowBuilds:
+  workerd: false # only needed to run Workers locally

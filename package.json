@@ -3,6 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -10,6 +11,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "deploy": "pnpm build && cf deploy dist",
     "cv": "cv/build.sh",
     "test": "node --test \"tests/*.test.ts\""
   },
@@ -20,6 +22,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
+    "cf": "1.2.0",
     "typescript": "^6.0.3"
   }
 }

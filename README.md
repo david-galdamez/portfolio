@@ -10,8 +10,9 @@ Personal site of David Galdamez, built with [Astro](https://astro.build). It is 
 | `pnpm dev` | Start the site at `localhost:4321` |
 | `pnpm test` | Test the project search |
 | `pnpm build` | Check types and content, then build to `dist/` |
+| `pnpm run deploy` | Build and publish to Cloudflare |
 
-Set `SITE_URL` when building for production to generate the canonical and language links.
+The site is published at https://portfolio.david-galdamez.workers.dev. Sign in once with `pnpm exec cf auth login` before deploying. If the address changes, update `site` in `astro.config.mjs`.
 
 ## Editing content
 

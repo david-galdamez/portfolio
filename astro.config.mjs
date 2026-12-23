@@ -1,8 +1,8 @@
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
-  // Set SITE_URL when deploying (e.g. https://example.pages.dev) to get canonical and hreflang links.
-  site: process.env.SITE_URL,
+  // Public address, used in canonical, language and sharing links.
+  site: "https://portfolio.david-galdamez.workers.dev",
   i18n: {
     locales: ["en", "es"],
     defaultLocale: "en",
