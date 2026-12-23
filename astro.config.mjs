@@ -2,7 +2,7 @@ import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   // Public address, used in canonical, language and sharing links.
-  site: "https://portfolio.david-galdamez2014.workers.dev",
+  site: "https://portfolio.david-galdamez.workers.dev",
   i18n: {
     locales: ["en", "es"],
     defaultLocale: "en",

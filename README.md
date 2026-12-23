@@ -12,7 +12,7 @@ Personal site of David Galdamez, built with [Astro](https://astro.build). It is 
 | `pnpm build` | Check types and content, then build to `dist/` |
 | `pnpm run deploy` | Build and publish to Cloudflare |
 
-The site is published at https://portfolio.david-galdamez2014.workers.dev. Sign in once with `pnpm exec cf auth login` before deploying. If the address changes, update `site` in `astro.config.mjs`.
+The site is published at https://portfolio.david-galdamez.workers.dev. Sign in once with `pnpm exec cf auth login` before deploying. If the address changes, update `site` in `astro.config.mjs`.
 
 ## Editing content
 
