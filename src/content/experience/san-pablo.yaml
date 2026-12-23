@@ -1,0 +1,6 @@
+company: { en: Fundación San Pablo, es: Fundación San Pablo }
+role: { en: "Software engineer, volunteer", es: "Ingeniero de software, voluntario" }
+start: "2026-04"
+points:
+  - en: I built Redil App on my own. On Comu App, I created the worship module and improved how rooms are assigned at retreats.
+    es: Construí Redil App por mi cuenta. En Comu App creé el módulo de alabanza y mejoré la asignación de cuartos en los retiros.

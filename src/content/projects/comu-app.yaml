@@ -1,0 +1,43 @@
+order: 3
+name: { en: Comu App, es: Comu App }
+summary:
+  en: Web and mobile app for a Catholic community, covering retreats, prayer groups and daily devotions. I build features on a team.
+  es: App web y móvil de una comunidad católica, con retiros, grupos de oración y devociones diarias. Desarrollo funciones en equipo.
+role: { en: "Software engineer on a team, volunteer", es: "Ingeniero de software en equipo, voluntario" }
+status: { en: On the web and Google Play, es: En la web y en Google Play }
+lang: TypeScript
+type: product
+tech: [TypeScript, React, Node.js, MongoDB]
+image: ../../assets/projects/comu-cover.jpg
+imageAlt:
+  en: Three Comu App screens from Google Play, showing the logo, the prayer groups and the retreats
+  es: Tres pantallas de Comu App en Google Play, con el logo, los grupos de oración y los retiros
+gallery:
+  - image: ../../assets/projects/comu-home.jpg
+    alt: { en: Comu App cover on Google Play, es: Portada de Comu App en Google Play }
+  - image: ../../assets/projects/comu-groups.jpg
+    alt: { en: List of prayer groups by day, es: Lista de grupos de oración por día }
+  - image: ../../assets/projects/comu-retreats.jpg
+    alt: { en: Retreats with filters by gender and age, es: Retiros con filtros por género y edad }
+galleryNote: { en: Images from the Google Play listing., es: Imágenes de la ficha de Google Play. }
+links:
+  - label: { en: Google Play, es: Google Play }
+    url: https://play.google.com/store/apps/details?id=com.ccesm.app
+  - label: { en: Web app, es: App web }
+    url: https://comu-app.com/
+intro:
+  en: Fundación San Pablo uses Comu App to organize its community of about 600 members. I work on the API, the web dashboard and the mobile app.
+  es: Fundación San Pablo usa Comu App para organizar a su comunidad de unos 600 miembros. Trabajo en la API, el panel web y la app móvil.
+points:
+  - title: { en: Worship module, es: Módulo de alabanza }
+    text:
+      en: I created the module that brings together songs, the worship school, enrollment and attendance.
+      es: Creé el módulo que reúne las canciones, la escuela de alabanza, las inscripciones y la asistencia.
+  - title: { en: Room assignment, es: Asignación de cuartos }
+    text:
+      en: I improved the algorithm that assigns rooms at retreats. It now respects who needs the first floor, which rooms are reserved and which are out of use.
+      es: Mejoré el algoritmo que reparte los cuartos en los retiros. Ahora respeta quién necesita primer piso, cuáles están reservados y cuáles no se usan.
+  - title: { en: Sermons and payments, es: Prédicas y pagos }
+    text:
+      en: I built the sermons dashboard and improved payment tracking, so payments can be matched with the bank account.
+      es: Construí el panel de prédicas y mejoré el seguimiento de pagos, para poder compararlos con la cuenta bancaria.

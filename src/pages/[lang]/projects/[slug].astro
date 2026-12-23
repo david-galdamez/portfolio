@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import ProjectImage from "../../../components/ProjectImage.astro";
+import Base from "../../../layouts/Base.astro";
+import { langs, ui } from "../../../lib/i18n";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+  return langs.flatMap((lang) =>
+    projects.map((project, i) => ({ params: { lang, slug: project.id }, props: { lang, project, next: projects[(i + 1) % projects.length]! } })),
+  );
+}
+const { lang, project, next } = Astro.props;
+const t = ui[lang];
+const p = project.data;
+---
+<Base lang={lang} title={`${p.name[lang]} · David Galdamez`} description={p.summary[lang]} path={`/projects/${project.id}/`}>
+  <article class="wrap">
+    <a class="back" href={`/${lang}/#projects`}>{t.back}</a>
+    <div class="top">
+      <div>
+        <h1>{p.name[lang]}</h1>
+        <p class="lead muted">{p.summary[lang]}</p>
+        <div class="actions">{p.links.map((l, i) => <a class:list={["btn", { main: i === 0 }]} href={l.url}>{l.label[lang]}</a>)}</div>
+      </div>
+      <div class="panel frame"><ProjectImage project={project} lang={lang} eager /></div>
+    </div>
+    <dl>
+      <div><dt>{t.role}</dt><dd>{p.role[lang]}</dd></div>
+      <div><dt>{t.status}</dt><dd>{p.status[lang]}</dd></div>
+      <div><dt>{t.tech}</dt><dd>{p.tech.join(", ")}</dd></div>
+    </dl>
+    <p class="intro">{p.intro[lang]}</p>
+    <div class="points">{p.points.map((x) => <section><h2>{x.title[lang]}</h2><p class="muted">{x.text[lang]}</p></section>)}</div>
+    {p.gallery.length > 0 && (
+      <div class="gallery">{p.gallery.map((g) => <Image src={g.image} alt={g.alt[lang]} widths={[360, 720]} sizes="300px" />)}</div>
+    )}
+    {p.galleryNote && <p class="muted note">{p.galleryNote[lang]}</p>}
+    <p class="next">{t.next}: <a href={`/${lang}/projects/${next.id}/`}>{next.data.name[lang]}</a></p>
+  </article>
+</Base>
+<style>
+  .back { display: inline-block; padding-block: 12px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 60px); align-items: center; padding-block: 20px 40px; }
+  .lead { font-size: 19px; margin: 18px 0 26px; }
+  .frame { overflow: hidden; }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; padding-block: 22px; border-block: 1.5px solid var(--soft-line); }
+  dt { font-weight: 600; }
+  dd { color: var(--muted); }
+  .intro { font-size: 20px; max-width: 66ch; margin-block: 40px; }
+  .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+  .points h2 { font-size: 20px; margin-bottom: 8px; }
+  .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 48px; }
+  .gallery img { width: min(300px, 100%); height: auto; border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--line); }
+  .note { margin-top: 20px; text-align: center; font-size: 15px; }
+  .next { margin-top: 48px; padding-top: 22px; border-top: 1.5px solid var(--soft-line); }
+  .next a { font: 700 17px var(--font-mono); letter-spacing: -0.03em; }
+  @media (max-width: 760px) { .top, dl, .points { grid-template-columns: minmax(0, 1fr); } }
+</style>

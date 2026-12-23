@@ -1,0 +1,74 @@
+\input{preamble}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries David Galdamez}\\[2pt]
+  \small Ingeniero de software $|$ Santa Tecla, El Salvador $|$ UTC-6 $|$ Abierto a trabajo remoto\\
+  \contactline
+\end{center}
+
+\section{Perfil}
+\small Ingeniero de software full stack que trabaja con TypeScript, Node.js, Go y Rust. Lidero la reconstrucción del backend de un sistema que administra más de 5,000 activos en el Ministerio de Salud de El Salvador, incluida su migración de SQL Server a PostgreSQL. También escribí una base de datos documental desde cero en Rust. Español nativo, inglés C1.
+
+\section{Habilidades}
+\small
+\textbf{Lenguajes:} TypeScript/JavaScript, Go, Rust, SQL\\
+\textbf{Backend y datos:} Node.js, Express, Gin, WebSockets, RabbitMQ, PostgreSQL, SQL Server, MongoDB, Redis\\
+\textbf{Frontend:} React, Vue 3, Next.js, Astro $|$ \textbf{Herramientas:} Docker, GitHub Actions, Linux, Claude Code\\
+\textbf{Aprendiendo:} ingeniería de IA (aplicaciones con LLM en Python, RAG, MCP), AWS
+
+\section{Experiencia}
+\resumeSubHeadingListStart
+  \resumeSubheading{Desarrollador de software (contrato)}{May 2026 -- Actualidad}{Ministerio de Salud de El Salvador}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{Lidero el backend del sistema de activos fijos (\textbf{más de 5,000 activos}), que reemplaza una aplicación de Visual Basic de 2009 con \textbf{Vue 3, Express y TypeScript}. Tomo las decisiones técnicas y acompaño a otro desarrollador.}
+    \resumeItem{Diseñé el modelo de datos y migré toda la información de \textbf{SQL Server a PostgreSQL 16}, con la API conectada a ambas bases durante la transición.}
+    \resumeItem{Agregué \textbf{autenticación de dos factores}, corregí \textbf{más de 200 vulnerabilidades} y creé pruebas unitarias, de integración y en navegador.}
+    \resumeItem{Construí el módulo de usuarios de un sistema nacional de seguimiento de pacientes (\textbf{cientos de usuarios, más de 1 millón de pacientes}).}
+  \resumeItemListEnd
+  \resumeSubheading{Ingeniero de software (voluntario)}{Abr 2026 -- Actualidad}{Fundación San Pablo}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{\textbf{\href{https://play.google.com/store/apps/details?id=com.ccesm.app}{\underline{Comu App}}} (web y móvil, unos 600 miembros): creé el módulo de alabanza y mejoré el algoritmo que asigna cuartos en los retiros, con \textbf{React, Node.js y MongoDB}.}
+    \resumeItem{\textbf{Redil App}: la diseñé y construí solo con \textbf{Astro y PostgreSQL}. Reemplazó las hojas de Excel de asistencia de unas 600 personas por un registro que no requiere cuenta.}
+  \resumeItemListEnd
+  \resumeSubheading{Ingeniero full stack (pasantía)}{Nov 2025 -- Feb 2026}{IdeaTech Studio}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{Desarrollé la API en \textbf{Strapi} de una app para administrar salones de belleza, con autenticación y roles.}
+  \resumeItemListEnd
+  \resumeSubheading{Ingeniero full stack (contrato)}{Jul 2025 -- Oct 2025}{SST Soluciones}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{Migré un portal web completo de \textbf{Liferay 6 a 7} y desarrollé módulos para aplicaciones financieras.}
+  \resumeItemListEnd
+  \resumeSubheading{Desarrollador full stack (pasantía)}{Nov 2024 -- Mar 2025}{Mi Banco El Salvador}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{Construí y desplegué un sistema de seguimiento de mantenimientos para unos 100 usuarios con \textbf{Laravel y React}.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Proyectos}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{\textbf{Ceiba, base de datos documental} $|$ \emph{Rust, Tokio}}{\href{https://github.com/david-galdamez/ceiba}{\underline{GitHub}}}
+  \resumeItemListStart
+    \resumeItem{Escribí el motor de almacenamiento (\textbf{B+Tree, write-ahead log, buffer pool}), índices secundarios, \textbf{transacciones ACID}, lecturas sobre snapshots y un servidor TCP. Lo que sigue: búsqueda vectorial para RAG y un servidor MCP.}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Backend de finanzas compartidas} $|$ \emph{Go, PostgreSQL, WebSockets, RabbitMQ, Docker}}{\href{https://github.com/david-galdamez/pdm-backend}{\underline{GitHub}}}
+  \resumeItemListStart
+    \resumeItem{Construí la API con \textbf{autenticación JWT}, límite de peticiones por IP en el login y cierre controlado, con pruebas en cada push.}
+    \resumeItem{Sincronicé los presupuestos compartidos entre miembros en tiempo real y pasé el envío de correos a un servicio aparte.}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Scout, búsqueda de archivos en la terminal} $|$ \emph{Rust, sled, Ratatui}}{\href{https://github.com/david-galdamez/scout}{\underline{GitHub}}}
+  \resumeItemListStart
+    \resumeItem{Índice invertido escrito a mano con ranking BM25: unos \textbf{7 ms por búsqueda} sobre más de 2,800 archivos.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Educación y cursos}
+\resumeSubHeadingListStart
+  \resumeSubheading{Universidad Centroamericana José Simeón Cañas (UCA)}{2023 -- Actualidad (finaliza en dic 2028)}{Ingeniería Informática, en curso $|$ Promedio: 8.52/10}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{\textbf{AWS Solutions Architect Associate}, preparación para el examen (Udemy, 34.5 h, dic 2026). Examen pendiente.}
+    \resumeItem{\textbf{Kubernetes} (Platzi, 18 h, oct 2026)}
+    \resumeItem{\textbf{gRPC y Protocol Buffers en Go} (Platzi, 9 h, nov 2026)}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\end{document}

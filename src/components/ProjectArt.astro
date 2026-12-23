@@ -1,0 +1,22 @@
+---
+// Drawings for projects without a screenshot. To replace one, set `image` in the project's YAML file.
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<svg viewBox="0 0 560 311" aria-hidden="true" fill="var(--card)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  {slug === "shared-finance" && (
+    <g>
+      <path fill="none" stroke-dasharray="3 8" d="M280 155L110 80M280 155L110 235M280 155L450 80M280 155L450 235" />
+      <circle cx="280" cy="155" r="48" fill="var(--lilac)" />
+      <path fill="none" stroke-width="4" d="M260 146h36l-9-9M300 165h-36l9 9" />
+      {[[110, 80], [110, 235], [450, 80], [450, 235]].map(([x, y], i) => (
+        <g>
+          <rect x={x! - 58} y={y! - 36} width="116" height="72" rx="14" fill={i === 0 ? "var(--orange)" : "var(--card)"} />
+          <circle cx={x! - 32} cy={y!} r="11" fill="var(--green)" />
+          <path fill="none" d={`M${x! - 10} ${y! - 8}h48M${x! - 10} ${y! + 8}h30`} />
+        </g>
+      ))}
+    </g>
+  )}
+</svg>
+<style>svg { width: 100%; height: auto; }</style>

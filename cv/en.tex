@@ -1,0 +1,74 @@
+\input{preamble}
+\usepackage[english]{babel}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries David Galdamez}\\[2pt]
+  \small Software Engineer $|$ Santa Tecla, El Salvador $|$ UTC-6 $|$ Open to remote\\
+  \contactline
+\end{center}
+
+\section{Summary}
+\small Full stack software engineer working with TypeScript, Node.js, Go and Rust. I lead the backend rebuild of a system that manages 5,000+ assets at El Salvador's Ministry of Health, including its migration from SQL Server to PostgreSQL. I also wrote a document database from scratch in Rust. English (C1), Spanish (native).
+
+\section{Skills}
+\small
+\textbf{Languages:} TypeScript/JavaScript, Go, Rust, SQL\\
+\textbf{Backend and data:} Node.js, Express, Gin, WebSockets, RabbitMQ, PostgreSQL, SQL Server, MongoDB, Redis\\
+\textbf{Frontend:} React, Vue 3, Next.js, Astro $|$ \textbf{Tools:} Docker, GitHub Actions, Linux, Claude Code\\
+\textbf{Learning:} AI engineering (LLM applications in Python, RAG, MCP), AWS
+
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading{Software Developer (Contract)}{May 2026 -- Present}{Ministry of Health of El Salvador}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{Lead the backend of the fixed-asset system (\textbf{5,000+ assets}), replacing a 2009 Visual Basic application with \textbf{Vue 3, Express and TypeScript}. I make the technical decisions and mentor a second developer.}
+    \resumeItem{Designed the data model and migrated all data from \textbf{SQL Server to PostgreSQL 16}, with the API connected to both databases during the transition.}
+    \resumeItem{Added \textbf{two-factor authentication}, fixed \textbf{200+ vulnerabilities} and built unit, integration and browser tests.}
+    \resumeItem{Built the user management module of a national patient-tracking system (\textbf{hundreds of users, 1M+ patients}).}
+  \resumeItemListEnd
+  \resumeSubheading{Software Engineer (Volunteer)}{Apr 2026 -- Present}{Fundación San Pablo}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{\textbf{\href{https://play.google.com/store/apps/details?id=com.ccesm.app}{\underline{Comu App}}} (web and mobile, about 600 members): created the worship module and improved the algorithm that assigns rooms at retreats, using \textbf{React, Node.js and MongoDB}.}
+    \resumeItem{\textbf{Redil App}: designed and built it alone with \textbf{Astro and PostgreSQL}. It replaced Excel attendance sheets for about 600 people with a check-in that needs no account.}
+  \resumeItemListEnd
+  \resumeSubheading{Full Stack Engineer (Internship)}{Nov 2025 -- Feb 2026}{IdeaTech Studio}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{Built the \textbf{Strapi} API for a beauty salon management app, with authentication and roles.}
+  \resumeItemListEnd
+  \resumeSubheading{Full Stack Engineer (Contract)}{Jul 2025 -- Oct 2025}{SST Soluciones}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{Migrated a complete web portal from \textbf{Liferay 6 to 7} and developed modules for financial applications.}
+  \resumeItemListEnd
+  \resumeSubheading{Full Stack Developer (Internship)}{Nov 2024 -- Mar 2025}{Mi Banco El Salvador}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{Built and deployed a maintenance tracking system for about 100 users with \textbf{Laravel and React}.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{\textbf{Ceiba, document database} $|$ \emph{Rust, Tokio}}{\href{https://github.com/david-galdamez/ceiba}{\underline{GitHub}}}
+  \resumeItemListStart
+    \resumeItem{Wrote the storage engine (\textbf{B+Tree, write-ahead log, buffer pool}), secondary indexes, \textbf{ACID transactions}, snapshot reads and a TCP server. Next: vector search for RAG and an MCP server.}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Shared finance backend} $|$ \emph{Go, PostgreSQL, WebSockets, RabbitMQ, Docker}}{\href{https://github.com/david-galdamez/pdm-backend}{\underline{GitHub}}}
+  \resumeItemListStart
+    \resumeItem{Built the API with \textbf{JWT authentication}, per-IP rate limits on login and graceful shutdown, tested on every push.}
+    \resumeItem{Synchronized shared budgets between members in real time and moved email delivery to a separate worker.}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Scout, file search for the terminal} $|$ \emph{Rust, sled, Ratatui}}{\href{https://github.com/david-galdamez/scout}{\underline{GitHub}}}
+  \resumeItemListStart
+    \resumeItem{Hand-written inverted index with BM25 ranking: about \textbf{7 ms per search} over 2,800+ files.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Education and Courses}
+\resumeSubHeadingListStart
+  \resumeSubheading{Universidad Centroamericana José Simeón Cañas (UCA)}{2023 -- Present (expected Dec 2028)}{Ingeniería Informática (Computer Engineering), in progress $|$ GPA: 8.52/10}{San Salvador, El Salvador}
+  \resumeItemListStart
+    \resumeItem{\textbf{AWS Solutions Architect Associate}, exam preparation (Udemy, 34.5 h, Dec 2026). Exam pending.}
+    \resumeItem{\textbf{Kubernetes} (Platzi, 18 h, Oct 2026)}
+    \resumeItem{\textbf{gRPC and Protocol Buffers in Go} (Platzi, 9 h, Nov 2026)}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\end{document}

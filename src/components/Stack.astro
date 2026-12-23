@@ -1,0 +1,23 @@
+---
+interface Props { layers: string[]; label: string }
+const { layers, label } = Astro.props;
+const W = 128, H = 62, T = 20, X = 140;
+const colors = ["green", "lilac", "blue", "pink", "orange"];
+const slabs = layers.map((name, i) => ({ name, color: `var(--${colors[i]})`, y: 100 + i * 68 })).reverse();
+---
+<svg viewBox="0 0 455 466" role="img" aria-label={`${label}: ${layers.join(", ")}`}>
+  {slabs.map(({ name, color, y }) => (
+    <g>
+      <g stroke="var(--line)" stroke-width="2" stroke-linejoin="round">
+        <path fill={color} d={`M${X - W} ${y}L${X} ${y - H}L${X + W} ${y}v${T}L${X} ${y + H + T}L${X - W} ${y + T}z`} />
+        <path fill="var(--shade)" stroke="none" d={`M${X} ${y + H}L${X + W} ${y}v${T}L${X} ${y + H + T}z`} />
+        <path fill="none" d={`M${X - W} ${y}L${X} ${y + H}L${X + W} ${y}M${X} ${y + H}v${T}M${X + W} ${y + T / 2}h22`} />
+      </g>
+      <text x={X + W + 28} y={y + T / 2 + 5}>{name}</text>
+    </g>
+  ))}
+</svg>
+<style>
+  svg { width: 100%; height: auto; }
+  text { font: 700 16px var(--font-mono); fill: var(--ink); letter-spacing: -0.03em; }
+</style>

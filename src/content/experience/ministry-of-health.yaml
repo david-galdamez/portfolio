@@ -1,0 +1,10 @@
+company: { en: Ministry of Health of El Salvador, es: Ministerio de Salud de El Salvador }
+role: { en: "Software developer, contract", es: "Desarrollador de software, contrato" }
+start: "2026-05"
+points:
+  - en: I lead the backend of the fixed-asset system (5,000+ assets), which replaces a 2009 Visual Basic application with Vue 3, Express and TypeScript.
+    es: Lidero el backend del sistema de activos fijos (más de 5,000 activos), que reemplaza una aplicación de Visual Basic de 2009 con Vue 3, Express y TypeScript.
+  - en: I designed the data model, moved all the data from SQL Server to PostgreSQL and mentor a second developer.
+    es: Diseñé el modelo de datos, migré toda la información de SQL Server a PostgreSQL y acompaño a otro desarrollador.
+  - en: I added two-factor authentication and fixed more than 200 vulnerabilities.
+    es: Agregué autenticación de dos factores y corregí más de 200 vulnerabilidades.

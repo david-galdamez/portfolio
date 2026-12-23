@@ -1,0 +1,29 @@
+order: 5
+name: { en: Shared finance, es: Finanzas compartidas }
+summary:
+  en: Backend for personal and shared budgets. When one member records an expense, the others see it right away.
+  es: Backend para presupuestos personales y compartidos. Cuando un miembro registra un gasto, los demás lo ven al instante.
+role: { en: Personal project, es: Proyecto personal }
+status: { en: "Started at university, improved since", es: "Empezó en la universidad y siguió mejorando" }
+lang: Go
+type: product
+tech: [Go, PostgreSQL, WebSockets, RabbitMQ, Docker]
+links:
+  - label: { en: View code, es: Ver código }
+    url: https://github.com/david-galdamez/pdm-backend
+intro:
+  en: It began as a university project with a tight deadline. Later I came back to add what was missing, mainly tests and security.
+  es: Empezó como un proyecto universitario con poco tiempo. Después volví para agregar lo que faltaba, sobre todo pruebas y seguridad.
+points:
+  - title: { en: Real-time updates, es: Cambios en tiempo real }
+    text:
+      en: Each shared budget has its own WebSocket channel, and only its members can connect.
+      es: Cada presupuesto compartido tiene su propio canal WebSocket y solo sus miembros pueden conectarse.
+  - title: { en: Email does not slow down the API, es: El correo no frena la API }
+    text:
+      en: Messages go to a RabbitMQ queue and a separate service sends them.
+      es: Los mensajes van a una cola de RabbitMQ y un servicio aparte los envía.
+  - title: { en: Checked on every change, es: Verificado en cada cambio }
+    text:
+      en: GitHub Actions runs the build and the tests against a real PostgreSQL database on every push.
+      es: GitHub Actions compila y ejecuta las pruebas contra una base PostgreSQL real en cada push.

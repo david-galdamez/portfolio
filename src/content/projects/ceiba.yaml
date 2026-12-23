@@ -1,0 +1,33 @@
+order: 1
+name: { en: Ceiba, es: Ceiba }
+summary:
+  en: A document database written from scratch, with its own storage engine, ACID transactions and a TCP server.
+  es: Una base de datos documental escrita desde cero, con su propio motor de almacenamiento, transacciones ACID y un servidor TCP.
+role: { en: Personal project, es: Proyecto personal }
+status: { en: "Working, built for learning", es: "Funciona, hecha para aprender" }
+lang: Rust
+type: systems
+tech: [Rust, Tokio, B+Tree, WAL]
+image: ../../assets/projects/ceiba.png
+imageAlt:
+  en: Ceiba console creating an index, running a query and showing that it used the index
+  es: Consola de Ceiba creando un índice, ejecutando una consulta y mostrando que usó el índice
+links:
+  - label: { en: View code, es: Ver código }
+    url: https://github.com/david-galdamez/ceiba
+intro:
+  en: I wanted to understand what happens after a query leaves my code, so I built a database. It stores JSON-like documents and answers MongoDB-style filters.
+  es: Quería entender qué pasa después de que una consulta sale de mi código, así que construí una base de datos. Guarda documentos tipo JSON y responde filtros al estilo de MongoDB.
+points:
+  - title: { en: Data survives a crash, es: Los datos sobreviven a un fallo }
+    text:
+      en: Every change is logged first. If the process dies halfway, the operation is either complete or it never happened.
+      es: Cada cambio se registra primero. Si el proceso muere a la mitad, la operación quedó completa o nunca ocurrió.
+  - title: { en: Reads do not wait for writes, es: Las lecturas no esperan a las escrituras }
+    text:
+      en: Each read works on a snapshot of the database as it was when it started.
+      es: Cada lectura trabaja sobre una foto de la base tal como estaba al empezar.
+  - title: { en: "Next: a database for AI", es: "Lo que sigue: una base para IA" }
+    text:
+      en: I plan to add vector documents, to search by meaning and support RAG, and an MCP server so AI assistants can query it.
+      es: Planeo agregar documentos vectoriales, para buscar por significado y usarla en RAG, y un servidor MCP para que asistentes de IA puedan consultarla.

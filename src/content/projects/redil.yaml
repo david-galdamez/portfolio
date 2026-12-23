@@ -1,0 +1,39 @@
+order: 2
+name: { en: Redil App, es: Redil App }
+summary:
+  en: Class attendance for about 600 people. Teachers open a session and students check in from their phones, with no account.
+  es: Control de asistencia para unas 600 personas. El maestro abre la sesión y los alumnos se registran desde el teléfono, sin crear cuenta.
+role: { en: "Sole developer, volunteer", es: "Único desarrollador, voluntario" }
+status: { en: In use at Fundación San Pablo, es: En uso en Fundación San Pablo }
+lang: TypeScript
+type: product
+tech: [TypeScript, Astro, PostgreSQL]
+image: ../../assets/projects/redil-stats.png
+imageAlt:
+  en: Attendance statistics in Redil App, with filters and a percentage for each student
+  es: Estadísticas de asistencia en Redil App, con filtros y el porcentaje de cada alumno
+gallery:
+  - image: ../../assets/projects/redil-checkin.png
+    alt: { en: Check-in form on a phone, es: Formulario de asistencia en el teléfono }
+galleryNote: { en: The screenshots use made-up data., es: Las capturas usan datos inventados. }
+links:
+  - label: { en: Web code, es: Código de la web }
+    url: https://github.com/david-galdamez/redil-frontend
+  - label: { en: API code, es: Código de la API }
+    url: https://github.com/david-galdamez/redil-backend
+intro:
+  en: The foundation tracked attendance in Excel sheets. I designed and built the system that replaced them, from the data model to the screens teachers use.
+  es: La fundación llevaba la asistencia en hojas de Excel. Diseñé y construí el sistema que las reemplazó, desde el modelo de datos hasta las pantallas que usan los maestros.
+points:
+  - title: { en: Check-in without passwords, es: Registro sin contraseñas }
+    text:
+      en: Each class creates a temporary link or QR code that works for two hours. Students only need their phone number.
+      es: Cada clase genera un enlace o código QR temporal que funciona durante dos horas. El alumno solo necesita su número de teléfono.
+  - title: { en: Everyone sees what they need, es: Cada quien ve lo que necesita }
+    text:
+      en: Administrators manage courses and teachers. Each teacher works only with their own classes.
+      es: Los administradores gestionan cursos y maestros. Cada maestro trabaja solo con sus clases.
+  - title: { en: History without spreadsheets, es: Historial sin hojas de cálculo }
+    text:
+      en: Attendance can be filtered by date, subject and group, so nobody has to combine files by hand.
+      es: La asistencia se filtra por fecha, materia y grupo, así nadie tiene que combinar archivos a mano.

@@ -1,0 +1,7 @@
+company: { en: IdeaTech Studio, es: IdeaTech Studio }
+role: { en: "Full stack engineer, internship", es: "Ingeniero full stack, pasantía" }
+start: "2025-11"
+end: "2026-02"
+points:
+  - en: I built the Strapi API for a beauty salon management app, with authentication and roles.
+    es: Desarrollé la API en Strapi de una app para administrar salones de belleza, con autenticación y roles.

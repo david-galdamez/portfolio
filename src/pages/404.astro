@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { ui } from "../lib/i18n";
+---
+<Base lang="en" title={ui.en.notFound} description={ui.en.description}>
+  <section class="wrap section">
+    <h1>{ui.en.notFound}</h1>
+    <p lang="es" style="margin-block:16px 28px">{ui.es.notFound}</p>
+    <div class="actions"><a class="btn main" href="/en/">{ui.en.home}</a><a class="btn" href="/es/" lang="es">{ui.es.home}</a></div>
+  </section>
+</Base>

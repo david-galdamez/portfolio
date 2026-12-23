@@ -1,0 +1,7 @@
+company: { en: SST Soluciones, es: SST Soluciones }
+role: { en: "Full stack engineer, contract", es: "Ingeniero full stack, contrato" }
+start: "2025-07"
+end: "2025-10"
+points:
+  - en: I migrated a complete web portal from Liferay 6 to Liferay 7 and developed modules for financial applications.
+    es: Migré un portal web completo de Liferay 6 a Liferay 7 y desarrollé módulos para aplicaciones financieras.
