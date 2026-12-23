@@ -3,7 +3,7 @@ name: { en: Redil App, es: Redil App }
 summary:
   en: Class attendance for about 600 people. Teachers open a session and students check in from their phones, with no account.
   es: Control de asistencia para unas 600 personas. El maestro abre la sesión y los alumnos se registran desde el teléfono, sin crear cuenta.
-role: { en: "Sole developer, volunteer", es: "Único desarrollador, voluntario" }
+role: { en: "Lead developer, volunteer", es: "Desarrollador principal, voluntario" }
 status: { en: In use at Fundación San Pablo, es: En uso en Fundación San Pablo }
 lang: TypeScript
 type: product
@@ -17,13 +17,15 @@ gallery:
     alt: { en: Check-in form on a phone, es: Formulario de asistencia en el teléfono }
 galleryNote: { en: The screenshots use made-up data., es: Las capturas usan datos inventados. }
 links:
+  - label: { en: Open the app, es: Abrir la app }
+    url: https://redil.comu-app.com/
   - label: { en: Web code, es: Código de la web }
     url: https://github.com/david-galdamez/redil-frontend
   - label: { en: API code, es: Código de la API }
     url: https://github.com/david-galdamez/redil-backend
 intro:
-  en: The foundation tracked attendance in Excel sheets. I designed and built the system that replaced them, from the data model to the screens teachers use.
-  es: La fundación llevaba la asistencia en hojas de Excel. Diseñé y construí el sistema que las reemplazó, desde el modelo de datos hasta las pantallas que usan los maestros.
+  en: The foundation tracked attendance in Excel sheets. I led the development of the system that replaced them, from the data model to the screens teachers use.
+  es: La fundación llevaba la asistencia en hojas de Excel. Lideré el desarrollo del sistema que las reemplazó, desde el modelo de datos hasta las pantallas que usan los maestros.
 points:
   - title: { en: Check-in without passwords, es: Registro sin contraseñas }
     text:
