@@ -28,6 +28,12 @@ const absolute = (l: Lang) => new URL(`/${l}${path}`, Astro.site).href;
     {langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
     <Font cssVariable="--font-mono" preload />
     <Font cssVariable="--font-sans" preload />
+    <script is:inline define:vars={{ origin: Astro.site?.origin }}>
+      // The address used before the site had its own domain.
+      if (location.hostname === "portfolio.david-galdamez.workers.dev") {
+        location.replace(origin + location.pathname + location.search + location.hash);
+      }
+    </script>
     <script is:inline>
       // Before the first paint, so a saved theme never flashes.
       try {
