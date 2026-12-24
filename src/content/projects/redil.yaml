@@ -1,5 +1,8 @@
 order: 2
 name: { en: Redil App, es: Redil App }
+hook:
+  en: "From Excel sheets to a QR code."
+  es: "De hojas de Excel a un código QR."
 summary:
   en: Class attendance for about 600 people. Teachers open a session and students check in from their phones, with no account.
   es: Control de asistencia para unas 600 personas. El maestro abre la sesión y los alumnos se registran desde el teléfono, sin crear cuenta.

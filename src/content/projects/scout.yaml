@@ -1,5 +1,8 @@
 order: 4
 name: { en: Scout, es: Scout }
+hook:
+  en: "You type, and the file shows up."
+  es: "Escribes y el archivo aparece."
 summary:
   en: File search for the terminal. It answers in about 7 ms across more than 2,800 files and keeps its index up to date on its own.
   es: Búsqueda de archivos para la terminal. Responde en unos 7 ms sobre más de 2,800 archivos y mantiene su índice al día por sí solo.

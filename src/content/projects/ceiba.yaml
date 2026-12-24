@@ -1,5 +1,8 @@
 order: 1
 name: { en: Ceiba, es: Ceiba }
+hook:
+  en: "I wanted to know what happens after a query."
+  es: "Quería saber qué pasa después de una consulta."
 summary:
   en: A document database written from scratch, with its own storage engine, ACID transactions and a TCP server.
   es: Una base de datos documental escrita desde cero, con su propio motor de almacenamiento, transacciones ACID y un servidor TCP.

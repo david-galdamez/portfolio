@@ -19,7 +19,8 @@ const month = (value: string) =>
 <Base lang={lang} title={t.title} description={t.description}>
   <section class="wrap hero">
     <div>
-      <h1>{t.heroTitle}</h1>
+      <p class="greeting">{t.greeting}</p>
+      <h1>{t.heroTitle[0]}<span class="underlined">{t.heroTitle[1]}<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3.0 9.0Q3.0 7.5 15.2 7.2Q27.5 6.8 39.8 6.4Q52.0 6.0 64.2 5.4Q76.5 4.8 88.8 4.2Q101.0 3.6 113.2 3.3Q125.5 2.9 137.8 3.0Q150.0 3.0 162.2 3.4Q174.5 3.7 186.8 4.2Q199.0 4.6 211.2 5.0Q223.5 5.3 235.8 5.1Q248.0 4.9 260.2 5.1Q272.5 5.3 284.8 5.8Q297.0 6.2 297.0 6.5Q297.0 6.8 284.8 6.9Q272.5 7.0 260.2 7.3Q248.0 7.7 235.8 7.6Q223.5 7.5 211.2 7.6Q199.0 7.7 186.8 7.6Q174.5 7.5 162.2 7.3Q150.0 7.2 137.8 7.4Q125.5 7.5 113.2 7.9Q101.0 8.4 88.8 8.9Q76.5 9.5 64.2 10.0Q52.0 10.4 39.8 10.6Q27.5 10.8 15.2 10.6Q3.0 10.5 3.0 9.0Z" /></svg></span>{t.heroTitle[2]}</h1>
       <p class="lead muted">{t.heroText}</p>
       <div class="actions"><a class="btn main" href="#projects">{t.seeProjects}</a><a class="btn" href={site.cv[lang]} download>{t.cv}</a></div>
     </div>
@@ -35,6 +36,7 @@ const month = (value: string) =>
           <ProjectImage project={p} lang={lang} decorative />
           <div class="body">
             <h3><a href={`/${lang}/projects/${p.id}/`}>{p.data.name[lang]}</a></h3>
+            <p class="hook">{p.data.hook[lang]}</p>
             <p class="muted">{p.data.summary[lang]}</p>
             <ul class="tags">{p.data.tech.map((x) => <li>{x}</li>)}</ul>
             <span class="more" aria-hidden="true">{t.details}</span>
@@ -54,7 +56,7 @@ const month = (value: string) =>
           <div>
             <h3>{job.company[lang]}</h3>
             <p>{job.role[lang]}</p>
-            <ul class="muted">{job.points.map((x) => <li>{x[lang]}</li>)}</ul>
+            <ul class="muted">{job.points.map((x) => <li>{x[lang].split("**").map((part, i) => i % 2 ? <strong class="marked"><svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M3.5 13.5Q3.0 9.0 21.5 7.0Q40.0 5.0 67.5 5.8Q95.0 6.5 122.5 5.0Q150.0 3.5 173.5 4.2Q197.0 5.0 197.8 9.5Q198.5 14.0 196.8 17.0Q195.0 20.0 197.0 24.0Q199.0 28.0 197.5 31.5Q196.0 35.0 173.0 34.5Q150.0 34.0 125.0 35.5Q100.0 37.0 75.0 36.0Q50.0 35.0 27.5 36.0Q5.0 37.0 3.2 32.5Q1.5 28.0 2.8 23.0Q4.0 18.0 3.5 13.5Z" /></svg>{part}</strong> : part)}</li>)}</ul>
           </div>
         </article>
       ))}
@@ -62,7 +64,10 @@ const month = (value: string) =>
   </section>
 
   <section class="wrap section about" id="about">
-    <Image class="photo" src={photo} alt={t.photoAlt} widths={[380, 620]} sizes="(max-width: 760px) 280px, 380px" />
+    <figure class="portrait">
+      <Image class="photo" src={photo} alt={t.photoAlt} widths={[380, 620]} sizes="(max-width: 760px) 280px, 380px" />
+      <figcaption><svg class="pen" viewBox="0 0 60 50" width="54" height="45" aria-hidden="true"><path d="M56 42C34 46 14 34 13 7M4 17L13 5L24 15" /></svg>{t.photoNote}</figcaption>
+    </figure>
     <div>
       <h2>{t.aboutTitle}</h2>
       {t.aboutText.map((x) => <p>{x}</p>)}
@@ -76,6 +81,11 @@ const month = (value: string) =>
 </Base>
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(28px, 5vw, 64px); }
+  .greeting { margin-bottom: 10px; font-size: 19px; font-weight: 600; }
+  .underlined { position: relative; display: inline-block; }
+  .underlined svg { position: absolute; left: 0; bottom: -0.24em; width: 100%; height: 0.32em; fill: var(--pen); }
+  h1 { font-size: clamp(27px, 8vw, 30px); line-height: 1.22; }
+  @media (min-width: 761px) { h1 { font-size: clamp(30px, 4.1vw, 46px); } }
   .lead { font-size: 19px; max-width: 52ch; margin: 20px 0 28px; }
   .hero figcaption { font-size: 15px; margin-top: 8px; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; margin-top: 32px; }
@@ -86,15 +96,20 @@ const month = (value: string) =>
   .body h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 15px; }
   .body h3 a:focus-visible { outline: none; }
   article.panel:has(a:focus-visible) { outline: 3px solid light-dark(#5b3fd6, #b9a8ff); outline-offset: 3px; }
+  .hook { font-weight: 600; font-size: 18px; line-height: 1.4; }
   .body .tags { margin-block: 6px 8px; }
   .more { margin-top: auto; font: 700 16px var(--font-mono); letter-spacing: -0.03em; text-decoration: underline; text-underline-offset: 4px; }
   article.panel:hover .more { text-decoration-thickness: 3px; }
   .github { display: grid; align-content: center; justify-items: start; gap: 10px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 16px; }
   .jobs { margin-top: 28px; }
   .jobs article { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 32px; padding-block: 24px; border-top: 1.5px solid var(--soft-line); }
+  .jobs li { isolation: isolate; }
+  .marked { position: relative; margin-inline: 3px 2px; display: inline-block; color: var(--ink); font-weight: 600; }
+  .marked svg { position: absolute; z-index: -1; inset: -1px -5px; width: calc(100% + 10px); height: calc(100% + 2px); max-width: none; fill: var(--green); }
   .jobs ul { display: grid; gap: 6px; margin-top: 8px; max-width: 68ch; }
   .about { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
   .photo { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 20px; box-shadow: 0 5px 0 var(--line); }
+  .portrait figcaption { display: flex; align-items: center; gap: 12px; margin: 18px 0 0 34px; font: 700 18px var(--font-mono); letter-spacing: -0.03em; }
   .about p { margin-top: 16px; max-width: 62ch; }
   dl { margin-top: 24px; }
   dl div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding-block: 8px; border-top: 1.5px solid var(--soft-line); }
@@ -106,6 +121,6 @@ const month = (value: string) =>
   .courses span { margin-top: 4px; font-weight: 400; }
   @media (max-width: 760px) {
     .hero, .grid, .jobs article, .about, .courses ul { grid-template-columns: minmax(0, 1fr); }
-    .photo { max-width: 300px; margin-inline: auto; }
+    .portrait { width: min(300px, 100%); margin-inline: auto; }
   }
 </style>

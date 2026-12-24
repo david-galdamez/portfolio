@@ -11,6 +11,8 @@ const projects = defineCollection({
     z.object({
       order: z.number(),
       name: both,
+      // One short line that makes people want to read the summary.
+      hook: both,
       summary: both,
       role: both,
       status: both,
@@ -37,6 +39,7 @@ const experience = defineCollection({
     role: both,
     start: z.string().regex(/^\d{4}-\d{2}$/),
     end: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+    // Text between ** gets the highlighter.
     points: z.array(both),
   }),
 });
