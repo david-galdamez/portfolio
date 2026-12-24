@@ -1,5 +1,8 @@
 order: 3
 name: { en: Comu App, es: Comu App }
+hook:
+  en: "A whole community, organized in one app."
+  es: "Toda una comunidad, organizada en una app."
 summary:
   en: Web and mobile app for a Catholic community, covering retreats, prayer groups and daily devotions. I build features on a team.
   es: App web y móvil de una comunidad católica, con retiros, grupos de oración y devociones diarias. Desarrollo funciones en equipo.

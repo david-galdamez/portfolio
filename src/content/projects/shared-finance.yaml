@@ -1,5 +1,8 @@
 order: 5
 name: { en: Shared finance, es: Finanzas compartidas }
+hook:
+  en: "Shared money, no surprises."
+  es: "Cuentas compartidas, sin sorpresas."
 summary:
   en: Backend for personal and shared budgets. When one member records an expense, the others see it right away.
   es: Backend para presupuestos personales y compartidos. Cuando un miembro registra un gasto, los demás lo ven al instante.

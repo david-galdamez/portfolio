@@ -15,9 +15,11 @@ const en = {
   contact: "Contact",
   otherLang: "Español",
   theme: "Switch between light and dark",
-  heroTitle: "Hi, I'm David. I like knowing how things work on the inside.",
+  greeting: "Hi, I'm David.",
+  // The middle part gets the hand-drawn underline.
+  heroTitle: ["I build ", "complete systems", " from the database to the screen."],
   heroText:
-    "I'm a software engineer in El Salvador. I build complete products, from the database to the screen, and I'm learning AI engineering.",
+    "I'm a software engineer in El Salvador. I like knowing how things work on the inside and applying that to AI engineering.",
   seeProjects: "See projects",
   cv: "Download CV",
   layersLabel: "Layers of Ceiba, my database, from top to bottom",
@@ -46,6 +48,7 @@ const en = {
     "I'm passionate about system design: how large-scale distributed systems work, and how to combine them with AI to solve new problems.",
     "I'm studying Computer Engineering at UCA until December 2028. I speak Spanish and English (C1), and I'm open to remote work.",
   ],
+  photoNote: "Nice to meet you!",
   photoAlt: "David Galdamez smiling, sitting at a table",
   skills: [
     ["Languages", "TypeScript, Go, Rust, SQL"],
@@ -84,9 +87,10 @@ const es: typeof en = {
   contact: "Contacto",
   otherLang: "English",
   theme: "Cambiar entre claro y oscuro",
-  heroTitle: "Hola, soy David. Me gusta saber cómo funcionan las cosas por dentro.",
+  greeting: "Hola, soy David.",
+  heroTitle: ["Construyo ", "sistemas completos", " desde la base de datos hasta la pantalla."],
   heroText:
-    "Soy ingeniero de software en El Salvador. Construyo productos completos, desde la base de datos hasta la pantalla, y estoy aprendiendo ingeniería de IA.",
+    "Soy ingeniero de software en El Salvador. Me gusta saber cómo funcionan las cosas por dentro y aplicarlo a la ingeniería de IA.",
   seeProjects: "Ver proyectos",
   cv: "Descargar CV",
   layersLabel: "Capas de Ceiba, mi base de datos, de arriba hacia abajo",
@@ -115,6 +119,7 @@ const es: typeof en = {
     "Me apasiona el diseño de sistemas: cómo funcionan los sistemas distribuidos a gran escala y cómo combinarlos con IA para resolver problemas nuevos.",
     "Estudio Ingeniería Informática en la UCA hasta diciembre de 2028. Hablo español e inglés (C1) y estoy abierto a trabajo remoto.",
   ],
+  photoNote: "¡Mucho gusto!",
   photoAlt: "David Galdamez sonriendo, sentado a una mesa",
   skills: [
     ["Lenguajes", "TypeScript, Go, Rust, SQL"],
