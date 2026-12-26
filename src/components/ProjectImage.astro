@@ -10,7 +10,7 @@ const { image, imageAlt } = project.data;
 <div class="art">
   {image
     ? <Image src={image} alt={decorative ? "" : (imageAlt?.[lang] ?? "")} widths={[560, 900, 1260]} sizes="(max-width: 700px) 92vw, 560px" loading={eager ? "eager" : "lazy"} />
-    : <ProjectArt slug={project.id} />}
+    : <ProjectArt slug={project.id} lang={lang} decorative={decorative} />}
 </div>
 <style>
   .art { background: light-dark(#ece4d6, #211f1b); }

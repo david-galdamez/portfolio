@@ -15,12 +15,13 @@ const { lang, project, next } = Astro.props;
 const t = ui[lang];
 const p = project.data;
 ---
-<Base lang={lang} title={`${p.name[lang]} · David Galdamez`} description={p.summary[lang]} path={`/projects/${project.id}/`}>
+<Base lang={lang} title={`${p.name[lang]} · David Galdamez`} description={`${p.hook[lang]} ${p.summary[lang]}`} path={`/projects/${project.id}/`}>
   <article class="wrap">
     <a class="back" href={`/${lang}/#projects`}>{t.back}</a>
     <div class="top">
       <div>
         <h1>{p.name[lang]}</h1>
+        <p class="hook">{p.hook[lang]}</p>
         <p class="lead muted">{p.summary[lang]}</p>
         <div class="actions">{p.links.map((l, i) => <a class:list={["btn", { main: i === 0 }]} href={l.url}>{l.label[lang]}</a>)}</div>
       </div>
@@ -43,7 +44,8 @@ const p = project.data;
 <style>
   .back { display: inline-block; padding-block: 12px; }
   .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 60px); align-items: center; padding-block: 20px 40px; }
-  .lead { font-size: 19px; margin: 18px 0 26px; }
+  .hook { margin-top: 18px; font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .lead { font-size: 19px; margin: 10px 0 26px; }
   .frame { overflow: hidden; }
   dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; padding-block: 22px; border-block: 1.5px solid var(--soft-line); }
   dt { font-weight: 600; }

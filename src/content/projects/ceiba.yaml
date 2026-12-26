@@ -1,11 +1,11 @@
 order: 1
 name: { en: Ceiba, es: Ceiba }
 hook:
-  en: "I wanted to know what happens after a query."
-  es: "Quería saber qué pasa después de una consulta."
+  en: "My own database, written from scratch in Rust."
+  es: "Mi propia base de datos, escrita desde cero en Rust."
 summary:
-  en: A document database written from scratch, with its own storage engine, ACID transactions and a TCP server.
-  es: Una base de datos documental escrita desde cero, con su propio motor de almacenamiento, transacciones ACID y un servidor TCP.
+  en: "It stores documents and answers MongoDB-style queries. It has ACID transactions and keeps the data safe even if the process crashes."
+  es: "Guarda documentos y responde consultas al estilo de MongoDB. Tiene transacciones ACID y conserva los datos aunque el proceso se caiga."
 role: { en: Personal project, es: Proyecto personal }
 status: { en: "Working, built for learning", es: "Funciona, hecha para aprender" }
 lang: Rust
@@ -19,8 +19,8 @@ links:
   - label: { en: View code, es: Ver código }
     url: https://github.com/david-galdamez/ceiba
 intro:
-  en: I wanted to understand what happens after a query leaves my code, so I built a database. It stores JSON-like documents and answers MongoDB-style filters.
-  es: Quería entender qué pasa después de que una consulta sale de mi código, así que construí una base de datos. Guarda documentos tipo JSON y responde filtros al estilo de MongoDB.
+  en: "I wanted to understand what happens after a query leaves my code. Instead of only reading about it, I wrote the whole path: from the server that receives the query to the file on disk."
+  es: "Quería entender qué pasa después de que una consulta sale de mi código. En vez de solo leer sobre el tema, escribí todo el recorrido: desde el servidor que recibe la consulta hasta el archivo en disco."
 points:
   - title: { en: Data survives a crash, es: Los datos sobreviven a un fallo }
     text:

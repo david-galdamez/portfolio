@@ -1,11 +1,11 @@
 order: 4
 name: { en: Scout, es: Scout }
 hook:
-  en: "You type, and the file shows up."
-  es: "Escribes y el archivo aparece."
+  en: "A file search engine for the terminal."
+  es: "Un buscador de archivos para la terminal."
 summary:
-  en: File search for the terminal. It answers in about 7 ms across more than 2,800 files and keeps its index up to date on its own.
-  es: Búsqueda de archivos para la terminal. Responde en unos 7 ms sobre más de 2,800 archivos y mantiene su índice al día por sí solo.
+  en: "It searches names and contents, and updates its index when a file changes. In my benchmarks, every search over 4,800 files took less than 2 ms."
+  es: "Busca por nombre y por contenido, y actualiza su índice cuando un archivo cambia. En mis benchmarks, cada búsqueda sobre 4,800 archivos tardó menos de 2 ms."
 role: { en: Personal project, es: Proyecto personal }
 status: { en: "Released for Linux, macOS and Windows", es: "Publicado para Linux, macOS y Windows" }
 lang: Rust
@@ -13,26 +13,26 @@ type: systems
 tech: [Rust, sled, BM25, Ratatui]
 image: ../../assets/projects/scout.png
 imageAlt:
-  en: Scout's home screen in the terminal, with a search box and the message Index up to date
-  es: Pantalla de inicio de Scout en la terminal, con un cuadro de búsqueda y el mensaje Index up to date
+  en: Scout in the terminal showing 145 results for graceful shutdown, with the file graceful-shutdown.rs selected
+  es: Scout en la terminal con 145 resultados para graceful shutdown y el archivo graceful-shutdown.rs seleccionado
 links:
   - label: { en: View code, es: Ver código }
     url: https://github.com/david-galdamez/scout
   - label: { en: Download, es: Descargar }
     url: https://github.com/david-galdamez/scout/releases/latest
 intro:
-  en: Scout looks through file names and contents, and sorts results by relevance. I wrote the index by hand instead of using an existing search engine.
-  es: Scout busca en los nombres y el contenido de los archivos, y ordena los resultados por relevancia. Escribí el índice a mano en lugar de usar un motor de búsqueda existente.
+  en: "Results are sorted by relevance. I wrote the index by hand instead of using an existing search engine."
+  es: "Los resultados se ordenan por relevancia. Escribí el índice a mano en lugar de usar un motor de búsqueda existente."
 points:
   - title: { en: It reacts to changes, es: Reacciona a los cambios }
     text:
       en: The first version reindexed everything every five minutes. Now it listens to the file system and works only when something changes.
       es: La primera versión reindexaba todo cada cinco minutos. Ahora escucha al sistema de archivos y trabaja solo cuando algo cambia.
-  - title: { en: It avoids its own loop, es: Evita su propio bucle }
+  - title: { en: No endless indexing, es: Sin indexaciones infinitas }
     text:
       en: On Linux, reading a file to index it also triggers an event, which would start another indexing run forever. I filter those events out before they count as changes.
       es: En Linux, leer un archivo para indexarlo también genera un evento, que iniciaría otra indexación sin fin. Descarto esos eventos antes de que cuenten como cambios.
-  - title: { en: A rename is just a rename, es: Renombrar es solo renombrar }
+  - title: { en: Moved files are recognized, es: Reconoce los archivos movidos }
     text:
       en: Files are identified by their ID on disk, not their path, so moving one does not duplicate it.
       es: Los archivos se identifican por su ID en disco y no por su ruta, así que mover uno no lo duplica.
