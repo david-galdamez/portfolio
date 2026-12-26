@@ -1,11 +1,11 @@
 order: 5
 name: { en: Shared finance, es: Finanzas compartidas }
 hook:
-  en: "Shared money, no surprises."
-  es: "Cuentas compartidas, sin sorpresas."
+  en: "A Go backend for tracking expenses as a group."
+  es: "Un backend en Go para llevar los gastos en grupo."
 summary:
-  en: Backend for personal and shared budgets. When one member records an expense, the others see it right away.
-  es: Backend para presupuestos personales y compartidos. Cuando un miembro registra un gasto, los demás lo ven al instante.
+  en: "When someone records an expense, the others see it right away. Emails go through a separate queue so they never slow down the API."
+  es: "Cuando alguien registra un gasto, los demás lo ven al instante. Los correos salen por una cola aparte para no frenar la API."
 role: { en: Personal project, es: Proyecto personal }
 status: { en: "Started at university, improved since", es: "Empezó en la universidad y siguió mejorando" }
 lang: Go

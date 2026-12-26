@@ -1,22 +1,49 @@
 ---
 // Drawings for projects without a screenshot. To replace one, set `image` in the project's YAML file.
-interface Props { slug: string }
-const { slug } = Astro.props;
+import type { Lang } from "../lib/i18n";
+interface Props { slug: string; lang: Lang; decorative?: boolean }
+const { slug, lang, decorative = false } = Astro.props;
+// The server behind shared finance, as built in david-galdamez/pdm-backend.
+const text = {
+  en: { app: "Mobile app", others: "Members", api: "Go API", queue: "RabbitMQ", worker: "Email worker", label: "Server architecture. The mobile app calls the Go API, which saves to PostgreSQL. New expenses reach the other members over WebSockets, and RabbitMQ hands the emails to a separate worker." },
+  es: { app: "App móvil", others: "Miembros", api: "API en Go", queue: "RabbitMQ", worker: "Correos", label: "Arquitectura del servidor. La app móvil llama a la API en Go, que guarda en PostgreSQL. Los gastos nuevos llegan a los demás miembros por WebSockets, y RabbitMQ entrega los correos a un servicio aparte." },
+}[lang];
+const box = (x: number, y: number, w: number, h: number, label: string, fill: string) => ({ x, y, w, h, label, fill });
+const boxes = [
+  box(18, 34, 126, 56, text.app, "var(--card)"),
+  box(18, 128, 126, 56, text.others, "var(--card)"),
+  box(236, 34, 116, 150, text.api, "var(--green)"),
+  box(226, 230, 136, 52, text.queue, "var(--orange)"),
+  box(412, 230, 134, 52, text.worker, "var(--lilac)"),
+];
 ---
-<svg viewBox="0 0 560 311" aria-hidden="true" fill="var(--card)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<svg viewBox="0 0 560 311" role="img" aria-label={decorative ? undefined : text.label} aria-hidden={decorative ? "true" : undefined} stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
   {slug === "shared-finance" && (
     <g>
-      <path fill="none" stroke-dasharray="3 8" d="M280 155L110 80M280 155L110 235M280 155L450 80M280 155L450 235" />
-      <circle cx="280" cy="155" r="48" fill="var(--lilac)" />
-      <path fill="none" stroke-width="4" d="M260 146h36l-9-9M300 165h-36l9 9" />
-      {[[110, 80], [110, 235], [450, 80], [450, 235]].map(([x, y], i) => (
+      <g fill="none">
+        <path d="M144 62h90M226 55l8 7-8 7" />
+        <path stroke-dasharray="4 7" d="M236 156h-88" /><path d="M154 149l-8 7 8 7" />
+        <path d="M352 86h68M412 79l8 7-8 7" />
+        <path d="M294 184v44M287 220l7 8 7-8" />
+        <path d="M362 256h48M402 249l8 7-8 7" />
+        <path d="M479 230v-88M472 150l7-8 7 8" />
+      </g>
+      {boxes.map((b) => (
         <g>
-          <rect x={x! - 58} y={y! - 36} width="116" height="72" rx="14" fill={i === 0 ? "var(--orange)" : "var(--card)"} />
-          <circle cx={x! - 32} cy={y!} r="11" fill="var(--green)" />
-          <path fill="none" d={`M${x! - 10} ${y! - 8}h48M${x! - 10} ${y! + 8}h30`} />
+          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="12" fill={b.fill} />
+          <text x={b.x + b.w / 2} y={b.y + b.h / 2 + 6}>{b.label}</text>
         </g>
       ))}
+      <path fill="var(--blue)" d="M422 50v76c0 8 26 14 57 14s57-6 57-14V50" />
+      <ellipse cx="479" cy="50" rx="57" ry="14" fill="var(--blue)" />
+      <text x="479" y="100">PostgreSQL</text>
+      <text class="note" x="189" y="50">REST</text>
+      <text class="note" x="190" y="144">WebSocket</text>
     </g>
   )}
 </svg>
-<style>svg { width: 100%; height: auto; }</style>
+<style>
+  svg { width: 100%; height: auto; }
+  text { stroke: none; fill: var(--ink); text-anchor: middle; font: 700 17px var(--font-mono); letter-spacing: -0.04em; }
+  .note { font-size: 15px; fill: var(--muted); }
+</style>
