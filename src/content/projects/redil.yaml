@@ -2,7 +2,7 @@ order: 2
 name: { en: Redil App, es: Redil App }
 hook:
   en: "QR code attendance for about 600 people."
-  es: "Asistencia con código QR para unas 600 personas."
+  es: "Asistencia con código QR para aproximadamente 600 personas."
 summary:
   en: "Teachers open a session and students check in from their phones, with no account. It replaced the foundation's Excel sheets."
   es: "El maestro abre la sesión y los alumnos se registran desde su teléfono, sin crear cuenta. Reemplazó las hojas de Excel de la fundación."

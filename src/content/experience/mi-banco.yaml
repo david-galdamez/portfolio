@@ -4,4 +4,4 @@ start: "2024-11"
 end: "2025-03"
 points:
   - en: I built and deployed a maintenance tracking system for about 100 users with Laravel and React.
-    es: Construí y desplegué un sistema de seguimiento de mantenimientos para unos 100 usuarios con Laravel y React.
+    es: Construí y desplegué un sistema de seguimiento de mantenimientos para aproximadamente 100 usuarios con Laravel y React.
