@@ -18,10 +18,12 @@ export default defineConfig({
   // headers are in public/_headers.
   security: {
     csp: {
+      // Cloudflare adds its Web Analytics script to the published pages.
+      scriptDirective: { resources: ["'self'", "https://static.cloudflareinsights.com"] },
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
-        `connect-src 'self' https://plan.tensorpass.app https://openrouter.ai ${LOCAL_CONNECT_SOURCES.join(" ")}`,
+        `connect-src 'self' https://plan.tensorpass.app https://openrouter.ai https://cloudflareinsights.com ${LOCAL_CONNECT_SOURCES.join(" ")}`,
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'self'",
