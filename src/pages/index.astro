@@ -17,15 +17,7 @@ const t = ui.en;
     <meta property="og:image" content={new URL("/og-en.png", Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline>
-      let lang = null;
-      try { lang = localStorage.getItem("lang"); } catch {}
-      if (lang !== "en" && lang !== "es") {
-        const wanted = navigator.languages?.length ? navigator.languages : [navigator.language || "en"];
-        lang = wanted.map((l) => l.slice(0, 2).toLowerCase()).find((l) => l === "en" || l === "es") || "en";
-      }
-      location.replace("/" + lang + "/" + location.hash);
-    </script>
+    <script is:inline src="/language.js"></script>
     <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
   </head>
   <body><p><a href="/en/">English</a> · <a href="/es/" lang="es">Español</a></p></body>

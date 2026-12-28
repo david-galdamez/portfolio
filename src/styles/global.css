@@ -70,3 +70,25 @@ button { cursor: pointer; }
   html { scroll-behavior: auto; }
   *, ::before, ::after { transition: none !important; animation: none !important; }
 }
+
+/* The chat in the site's look. html:root wins over the chat's own :root values, which load later. */
+html:root {
+  --aic-font: var(--font-sans);
+  --aic-mono: var(--font-mono);
+  --aic-ink: var(--ink);
+  --aic-muted: var(--muted);
+  --aic-surface: var(--card);
+  --aic-ground: var(--bg);
+  --aic-border: var(--soft-line);
+  --aic-accent: var(--ink);
+  --aic-accent-ink: var(--card);
+  --aic-cyan: var(--pen);
+  --aic-cyan-soft: var(--green);
+  --aic-cyan-faint: var(--green);
+  --aic-halo: var(--green);
+  --aic-danger: light-dark(#b3261e, #ff9a8c);
+  --aic-focus: light-dark(#5b3fd6, #b9a8ff);
+  --aic-field-edge: light-dark(#7d7568, #8d8576);
+  --aic-radius: 16px;
+}
+.chat-privacy { color: var(--muted); font-size: 13px; line-height: 1.4; }

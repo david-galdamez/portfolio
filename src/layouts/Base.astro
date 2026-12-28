@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import Chat from "../components/Chat.astro";
 import { type Lang, langs, site, ui } from "../lib/i18n";
 import "../styles/global.css";
 
@@ -28,19 +29,7 @@ const absolute = (l: Lang) => new URL(`/${l}${path}`, Astro.site).href;
     {langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
     <Font cssVariable="--font-mono" preload />
     <Font cssVariable="--font-sans" preload />
-    <script is:inline define:vars={{ origin: Astro.site?.origin }}>
-      // The address used before the site had its own domain.
-      if (location.hostname === "portfolio.david-galdamez.workers.dev") {
-        location.replace(origin + location.pathname + location.search + location.hash);
-      }
-    </script>
-    <script is:inline>
-      // Before the first paint, so a saved theme never flashes.
-      try {
-        const theme = localStorage.getItem("theme");
-        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
+    <script is:inline src="/start.js"></script>
   </head>
   <body>
     <a class="btn skip" href="#main">{t.skip}</a>
@@ -70,6 +59,7 @@ const absolute = (l: Lang) => new URL(`/${l}${path}`, Astro.site).href;
         <a class="btn main" href={site.cv[lang]} download>{t.cv}</a>
       </div>
     </footer>
+    <Chat lang={lang} />
     <script>
       const save = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch {} };
       document.querySelector("#theme")?.addEventListener("click", () => {
@@ -91,7 +81,7 @@ const absolute = (l: Lang) => new URL(`/${l}${path}`, Astro.site).href;
   nav a, .tools a { padding-block: 10px; font-size: 16px; text-decoration: none; }
   nav a:hover, .tools a:hover { text-decoration: underline; }
   .tools button { display: grid; place-items: center; width: 44px; height: 44px; background: var(--card); border: 1.5px solid var(--line); border-radius: 11px; }
-  footer { display: flex; flex-wrap: wrap; gap: 28px; align-items: end; justify-content: space-between; }
+  footer { display: flex; flex-wrap: wrap; gap: 28px; align-items: end; justify-content: space-between; padding-bottom: 110px; /* room for the chat button */ }
   footer p { margin-top: 10px; }
   @media (max-width: 860px) {
     nav { order: 3; width: 100%; flex-wrap: wrap; }

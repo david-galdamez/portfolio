@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 .env*
+!.env.example
 .DS_Store
 *:Zone.Identifier
 # Original photo; the site uses the crop in src/assets

@@ -73,6 +73,21 @@ const en = {
   next: "Next project",
   notFound: "This page doesn't exist",
   home: "Go to the home page",
+  chat: {
+    open: "Ask about my work",
+    failed: "Could not load. Try again",
+    title: "Ask about David's work",
+    intro: "Ask about his projects, experience or skills.",
+    placeholder: "Write your question",
+    suggestions: ["What has David built with Rust?", "What does he do at his current job?", "Which projects are in use today?"],
+    tools: {
+      list_projects: "Looking at the projects",
+      get_project: "Reading the project",
+      get_experience: "Reading his experience",
+      get_profile: "Reading his profile",
+    },
+    privacy: "AI can make mistakes. An outside provider may use your questions to train models, so don't write personal data.",
+  },
 };
 
 const es: typeof en = {
@@ -144,6 +159,21 @@ const es: typeof en = {
   next: "Siguiente proyecto",
   notFound: "Esta página no existe",
   home: "Ir al inicio",
+  chat: {
+    open: "Pregunta sobre mi trabajo",
+    failed: "No cargó. Inténtalo de nuevo",
+    title: "Pregunta sobre el trabajo de David",
+    intro: "Pregunta por sus proyectos, experiencia o habilidades.",
+    placeholder: "Escribe tu pregunta",
+    suggestions: ["¿Qué ha construido David con Rust?", "¿Qué hace en su trabajo actual?", "¿Qué proyectos se usan hoy?"],
+    tools: {
+      list_projects: "Revisando los proyectos",
+      get_project: "Leyendo el proyecto",
+      get_experience: "Leyendo su experiencia",
+      get_profile: "Leyendo su perfil",
+    },
+    privacy: "La IA puede equivocarse. Un proveedor externo puede usar tus preguntas para entrenar modelos, así que no escribas datos personales.",
+  },
 };
 
 export const ui = { en, es };

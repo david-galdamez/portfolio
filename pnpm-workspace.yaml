@@ -1,2 +1,2 @@
 allowBuilds:
-  workerd: false # only needed to run Workers locally
+  workerd: true # runs the site locally as Cloudflare does

@@ -1,0 +1,17 @@
+---
+// Where the chat's sign in window returns. It hands the answer to the page that opened it and closes.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Signing in / Iniciando sesión</title>
+    <script>
+      import { finishSignIn } from "@tensorpass/aiconnect/callback";
+      finishSignIn();
+    </script>
+  </head>
+  <body></body>
+</html>

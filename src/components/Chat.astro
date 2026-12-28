@@ -1,0 +1,54 @@
+---
+import { type Lang, ui } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { chat } = ui[lang];
+---
+<button type="button" class="btn main" id="chat-open" aria-expanded="false" data-lang={lang} data-texts={JSON.stringify(chat)}>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z" /></svg>
+  <span>{chat.open}</span>
+</button>
+<div id="chat"></div>
+<script>
+  import type { Lang } from "../lib/i18n";
+
+  const button = document.querySelector<HTMLButtonElement>("#chat-open")!;
+  const { lang, texts } = button.dataset as { lang: Lang; texts: string };
+  // React and the chat are heavy, so they load when someone reaches for the button.
+  const load = () => import("../chat/mount");
+  const show = (open: boolean) => {
+    button.setAttribute("aria-expanded", String(open));
+    button.hidden = open;
+    if (!open) button.focus({ preventScroll: true });
+  };
+  let started: ReturnType<typeof load> | undefined;
+  const start = () => (started ??= load().then((chat) => {
+    chat.mount(document.querySelector<HTMLElement>("#chat")!, lang, JSON.parse(texts), show);
+    return chat;
+  }));
+
+  button.addEventListener("pointerenter", () => { load().catch(() => {}); }, { once: true });
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      (await start()).setOpen(true);
+      show(true);
+    } catch {
+      started = undefined;
+      button.querySelector("span")!.textContent = JSON.parse(texts).failed;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  // A conversation or a sign in that began on the page before continues here.
+  try {
+    if (Object.keys(sessionStorage).some((key) => key.startsWith("aiconnect:"))) start().catch(() => { started = undefined; });
+  } catch {}
+</script>
+<style>
+  #chat-open { position: fixed; z-index: 10; right: max(18px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); gap: 10px; }
+  @media (max-width: 480px) { #chat-open { min-height: 46px; padding-inline: 16px; font-size: 15px; } }
+  @media print { #chat-open { display: none; } }
+</style>
